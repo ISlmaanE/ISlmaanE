@@ -9,18 +9,9 @@ I'm a software engineer in Amman, Jordan. I build web and mobile products from t
 
 I studied Intelligent Systems Engineering at Tafila Technical University, so I also enjoy computer vision, applied AI and a bit of hardware.
 
-### What I use
-
-| | |
-|:--|:--|
-| **Backend** | Python · Django · Django Ninja · PostgreSQL · PostGIS |
-| **Web** | JavaScript · Svelte · SvelteKit · Vite · Tailwind CSS |
-| **Mobile** | Kotlin · Jetpack Compose · SwiftUI · Capacitor |
-| **Production** | Linux · GitHub Actions · Docker · Sentry · OpenTelemetry |
-| **Testing** | pytest · Playwright |
-| **AI and hardware** | YOLOv8 · Segment Anything · OCR · C++ · Arduino |
-
-### Reach me on
-
-- **Phone:** +962 788 503 475
-- **LinkedIn:** [in/islmaane](https://www.linkedin.com/in/islmaane)
+<p>
+  <a href="https://wa.me/962788503475"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/whatsapp-dark.svg"><img src="assets/whatsapp-light.svg" alt="WhatsApp" width="160" height="52"></picture></a>
+  <a href="https://t.me/+962788503475"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/telegram-dark.svg"><img src="assets/telegram-light.svg" alt="Telegram" width="160" height="52"></picture></a>
+  <a href="https://x.com/SlmaanAlbeady"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/x-dark.svg"><img src="assets/x-light.svg" alt="X" width="160" height="52"></picture></a>
+  <a href="https://www.linkedin.com/in/islmaane"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/linkedin-dark.svg"><img src="assets/linkedin-light.svg" alt="LinkedIn" width="160" height="52"></picture></a>
+</p>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 52" width="160" height="52" role="img" aria-label="X">
+<rect x=".5" y=".5" width="159" height="51" rx="12" fill="#111318" stroke="#30343c"/>
+<path transform="translate(18 16) scale(.8333)" fill="#f4f5f7" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>
+<text x="50" y="31.5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#f4f5f7">X</text>
+</svg>
