@@ -1,4 +1,5 @@
-"""Draws the contact cards: python3 assets/cards.py. Icons: simple-icons (CC0)."""
+"""Draws the work, education and contact cards: python3 assets/cards.py. Contact icons: simple-icons (CC0)."""
+from base64 import b64encode
 from pathlib import Path
 
 ICONS = {
@@ -22,3 +23,30 @@ for theme, c in THEMES.items():
 <text x="50" y="31.5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="{c['text']}">{name}</text>
 </svg>
 """)
+
+LOGOS = Path(__file__).with_name("logos")
+nuqayah = (LOGOS / "nuqayah.svg").read_text().split(">", 1)[1].rsplit("</svg>", 1)[0].strip()
+ttu = b64encode((LOGOS / "ttu.jpg").read_bytes()).decode()
+FONT = 'font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif"'
+WIDE, TALL = 416, 96
+
+
+def place(c, logo, title, role, years):
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDE} {TALL}" width="{WIDE}" height="{TALL}" role="img" aria-label="{title}, {role}, {years}">
+<rect x=".5" y=".5" width="{WIDE - 1}" height="{TALL - 1}" rx="14" fill="{c['card']}" stroke="{c['edge']}"/>
+{logo}
+<g {FONT}>
+<text x="96" y="35" font-size="17" font-weight="600" fill="{c['text']}">{title}</text>
+<text x="96" y="57" font-size="14" fill="{c['text']}">{role}</text>
+<text x="96" y="77" font-size="13" fill="{c['muted']}">{years}</text>
+</g>
+</svg>
+"""
+
+
+for theme, c in THEMES.items():
+    c["muted"] = {"light": "#5d6470", "dark": "#9ca3af"}[theme]
+    mark = f'<svg x="20" y="22" width="60" height="52" viewBox="0 0 391 341" fill="{c["text"]}">{nuqayah}</svg>'
+    seal = f'<rect x="18" y="16" width="64" height="64" rx="12" fill="#fff"/><image x="23" y="21" width="54" height="54" href="data:image/jpeg;base64,{ttu}"/>'
+    Path(__file__).with_name(f"work-{theme}.svg").write_text(place(c, mark, "Nuqayah", "Software Engineer", "2024 – present"))
+    Path(__file__).with_name(f"education-{theme}.svg").write_text(place(c, seal, "Tafila Technical University", "B.Sc. in Intelligent Systems Engineering", "2020 – 2025"))
