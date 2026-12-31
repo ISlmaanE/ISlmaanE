@@ -1,6 +1,6 @@
 <p>
-  <a href="https://github.com/ISlmaanE#gh-light-mode-only"><img src="assets/banner-light.svg" alt="Slmaan Albeady, software engineer. A turning rosette of layered eight-pointed stars." width="100%"></a>
-  <a href="https://github.com/ISlmaanE#gh-dark-mode-only"><img src="assets/banner-dark.svg" alt="Slmaan Albeady, software engineer. A turning rosette of layered eight-pointed stars." width="100%"></a>
+  <a href="https://github.com/ISlmaanE#gh-light-mode-only"><img src="assets/banner-light.svg" alt="Slmaan Albeady, software engineer. A silk ribbon of fine lines flows behind the name." width="100%"></a>
+  <a href="https://github.com/ISlmaanE#gh-dark-mode-only"><img src="assets/banner-dark.svg" alt="Slmaan Albeady, software engineer. A silk ribbon of fine lines flows behind the name." width="100%"></a>
 </p>
 
 ### About me

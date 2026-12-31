@@ -1,7 +1,8 @@
 """Draws the banner and the cards: uv run --with fonttools python assets/draw.py
 
-The banner is a rosette of stacked eight-pointed stars. Its layers lean and turn against each other, each a little more
-than the one below, which gives the depth. GitHub runs no scripts, so the movement is CSS only.
+The banner is an engraved nameplate with a silk ribbon of fine lines behind the name. The ribbon is faint near the letters,
+so the name stays easy to read. GitHub runs no scripts, so the movement is SVG's own; people who asked for less motion get
+a still ribbon.
 Lettering: Marcellus (OFL), drawn as outlines. Logos: simple-icons (CC0).
 """
 from base64 import b64encode
@@ -28,8 +29,8 @@ TOOLS = {
     "swift": "M7.508 0c-.287 0-.573 0-.86.002-.241.002-.483.003-.724.01-.132.003-.263.009-.395.015A9.154 9.154 0 0 0 4.348.15 5.492 5.492 0 0 0 2.85.645 5.04 5.04 0 0 0 .645 2.848c-.245.48-.4.972-.495 1.5-.093.52-.122 1.05-.136 1.576a35.2 35.2 0 0 0-.012.724C0 6.935 0 7.221 0 7.508v8.984c0 .287 0 .575.002.862.002.24.005.481.012.722.014.526.043 1.057.136 1.576.095.528.25 1.02.495 1.5a5.03 5.03 0 0 0 2.205 2.203c.48.244.97.4 1.498.495.52.093 1.05.124 1.576.138.241.007.483.009.724.01.287.002.573.002.86.002h8.984c.287 0 .573 0 .86-.002.241-.001.483-.003.724-.01a10.523 10.523 0 0 0 1.578-.138 5.322 5.322 0 0 0 1.498-.495 5.035 5.035 0 0 0 2.203-2.203c.245-.48.4-.972.495-1.5.093-.52.124-1.05.138-1.576.007-.241.009-.481.01-.722.002-.287.002-.575.002-.862V7.508c0-.287 0-.573-.002-.86a33.662 33.662 0 0 0-.01-.724 10.5 10.5 0 0 0-.138-1.576 5.328 5.328 0 0 0-.495-1.5A5.039 5.039 0 0 0 21.152.645 5.32 5.32 0 0 0 19.654.15a10.493 10.493 0 0 0-1.578-.138 34.98 34.98 0 0 0-.722-.01C17.067 0 16.779 0 16.492 0H7.508zm6.035 3.41c4.114 2.47 6.545 7.162 5.549 11.131-.024.093-.05.181-.076.272l.002.001c2.062 2.538 1.5 5.258 1.236 4.745-1.072-2.086-3.066-1.568-4.088-1.043a6.803 6.803 0 0 1-.281.158l-.02.012-.002.002c-2.115 1.123-4.957 1.205-7.812-.022a12.568 12.568 0 0 1-5.64-4.838c.649.48 1.35.902 2.097 1.252 3.019 1.414 6.051 1.311 8.197-.002C9.651 12.73 7.101 9.67 5.146 7.191a10.628 10.628 0 0 1-1.005-1.384c2.34 2.142 6.038 4.83 7.365 5.576C8.69 8.408 6.208 4.743 6.324 4.86c4.436 4.47 8.528 6.996 8.528 6.996.154.085.27.154.36.213.085-.215.16-.437.224-.668.708-2.588-.09-5.548-1.893-7.992z",
 }
 THEMES = {
-    "light": dict(card="#f4f7f7", edge="#d5e0e1", text="#0b333a", muted="#557076", low="#0a4a53", high="#d3e6e6", line="#ffffff", line_o=.35, shadow="#021a1e", mark="#0a4a53"),
-    "dark": dict(card="#071a1d", edge="#1c3a40", text="#eaf4f4", muted="#93b0b4", low="#0c343b", high="#8ccccd", line="#d5f5f5", line_o=.2, shadow="#000000", mark="#8ccccd"),
+    "light": dict(card="#f4f7f7", edge="#d5e0e1", text="#0b333a", muted="#557076", mark="#0a4a53", ribbon="#557076", name="#0b333a", shine="#4aa0a8"),
+    "dark": dict(card="#071a1d", edge="#1c3a40", text="#eaf4f4", muted="#93b0b4", mark="#8ccccd", ribbon="#0c343b", name="#c4dfe0", shine="#ffffff"),
 }
 SANS = 'font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif"'
 font = TTFont(HERE / "logos" / "Marcellus.ttf")
@@ -46,45 +47,62 @@ def letters(text, x, y, size, fill, spacing=0.0):
     return f'<path fill="{fill}" d="{pen.getCommands()}"/>'
 
 
-def star(radius):
-    inner = radius * cos(pi / 4) / cos(pi / 8)
-    return " ".join(f"{r * cos(k * pi / 8):.1f},{r * sin(k * pi / 8):.1f}" for k in range(16) for r in [inner if k % 2 else radius])
-
-
 def blend(a, b, t):
     return "#" + "".join(f"{round(int(a[i:i + 2], 16) * (1 - t) + int(b[i:i + 2], 16) * t):02x}" for i in (1, 3, 5))
 
 
-def rosette(c, radius, layers=14):
+def centred(text, x, y, size, fill, spacing=0.0):
+    wide = sum(glyphs[cmap[ord(char)]].width * size / unit + spacing for char in text) - spacing
+    return letters(text, x - wide / 2, y, size, fill, spacing)
+
+
+def thread(across, shape, w, h, parts=11):
+    """One line of the ribbon: `across` is its place from edge to edge (-1 to 1), `shape` is 0 or 1, the two ends of the movement."""
+    def point(u):
+        return -30 + u * (w + 60), h / 2 + 62 * sin(2 * pi * u + .5 + .55 * shape) + across * 62 * cos(2.5 * pi * u + .35 - .715 * shape)
+
+    def slope(u, e=1e-3):
+        return tuple((after - before) / (2 * e) for before, after in zip(point(u - e), point(u + e)))
+
+    path, third = "M{:.1f} {:.1f}".format(*point(0)), 1 / parts / 3
+    for i in range(parts):
+        u, v = i / parts, (i + 1) / parts
+        (ax, ay), (bx, by), (ux, uy), (vx, vy) = point(u), point(v), slope(u), slope(v)
+        path += f"C{ax + ux * third:.1f} {ay + uy * third:.1f} {bx - vx * third:.1f} {by - vy * third:.1f} {bx:.1f} {by:.1f}"
+    return path
+
+
+def ribbon(c, w, h, moving, lines=44):
     out = []
-    for i in range(layers):
-        t = i / (layers - 1)
-        points = star(radius * (1 - t) + radius * .13 * t)
-        plate = f'<polygon class="r" points="{points}" fill="{blend(c["low"], c["high"], t)}" stroke="{c["line"]}" stroke-opacity="{c["line_o"]}" stroke-width=".8"/>'
-        shade = "".join(f'<g transform="translate({d * .5:g} {d})"><polygon class="r" points="{points}" fill="{c["shadow"]}" fill-opacity="{o}"/></g>' for d, o in ((9, .08), (5, .12), (2, .16)))
-        out.append(f'<g class="x" style="--i:{i}"><g class="y">{shade}{plate}</g></g>')
-    out.append(f'<g class="x" style="--i:{layers}"><g class="y"><path d="M0-14 14 0 0 14-14 0Z" fill="{c["shadow"]}" fill-opacity=".25" transform="translate(2 4)"/><path d="M0-14 14 0 0 14-14 0Z" fill="#ff8a0c"/></g></g>')
+    for i in range(lines):
+        t = i / (lines - 1)
+        start, end = thread(2 * t - 1, 0, w, h), thread(2 * t - 1, 1, w, h)
+        look = 'stroke="#ff8a0c" stroke-width="1.8"' if i == lines - 1 else f'stroke="{blend(c["mark"], c["ribbon"], t)}" stroke-width=".9" stroke-opacity=".85"'
+        move = f'<animate attributeName="d" dur="20s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".37 0 .63 1;.37 0 .63 1" values="{start};{end};{start}"/>' if moving else ""
+        out.append(f'<path {look} d="{start}">{move}</path>')
     return "".join(out)
+
+
+def border(c, w, h, inset, width, opacity, r=20):
+    """A line with its corners cut inwards, as on an engraved plate."""
+    a, x, y = inset, w - inset, h - inset
+    return f'<path fill="none" stroke="{c["mark"]}" stroke-width="{width}" stroke-opacity="{opacity}" d="M{a + r} {a}H{x - r}A{r} {r} 0 0 0 {x} {a + r}V{y - r}A{r} {r} 0 0 0 {x - r} {y}H{a + r}A{r} {r} 0 0 0 {a} {y - r}V{a + r}A{r} {r} 0 0 0 {a + r} {a}Z"/>'
 
 
 def banner(c, w=860, h=340):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Slmaan Albeady, software engineer">
-<style>
-.x,.y,.r{{animation:x 14s cubic-bezier(.37,0,.63,1) -4s infinite alternate}}
-.y{{animation-name:y;animation-duration:11s;animation-delay:-9s}}
-.r{{animation-name:r;animation-duration:19s;animation-delay:-13s}}
-@keyframes x{{from{{transform:translateX(calc(var(--i)*-3.4px))}}to{{transform:translateX(calc(var(--i)*3.4px))}}}}
-@keyframes y{{from{{transform:translateY(calc(var(--i)*-3px))}}to{{transform:translateY(calc(var(--i)*3px))}}}}
-@keyframes r{{from{{transform:rotate(calc(var(--i)*-3deg))}}to{{transform:rotate(calc(var(--i)*8deg))}}}}
-@media (prefers-reduced-motion:reduce){{.x,.y,.r{{animation-play-state:paused}}}}
-</style>
-<clipPath id="c"><rect width="{w}" height="{h}" rx="16"/></clipPath>
-<rect width="{w}" height="{h}" rx="16" fill="{c['card']}"/>
-<g clip-path="url(#c)"><g transform="translate(684 {h / 2:g})">{rosette(c, 256)}</g></g>
-<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="15.5" fill="none" stroke="{c['edge']}"/>
-{letters("Slmaan", 46, 142, 66, c['text'])}
-{letters("Albeady", 46, 208, 66, c['text'])}
-{letters("Software Engineer", 49, 254, 23, c['muted'], .3)}
+<style>.still{{display:none}}@media (prefers-reduced-motion:reduce){{.still{{display:inline}}.moving{{display:none}}}}</style>
+<defs>
+<linearGradient id="name" gradientUnits="userSpaceOnUse" x1="0" x2="{w}" y1="0" y2="120"><stop offset=".42" stop-color="{c['name']}"/><stop offset=".5" stop-color="{c['shine']}"/><stop offset=".58" stop-color="{c['name']}"/><animateTransform attributeName="gradientTransform" type="translate" values="-520 0;620 0;620 0" keyTimes="0;.6;1" dur="11s" repeatCount="indefinite"/></linearGradient>
+<radialGradient id="quiet" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate({w / 2:g} 172) scale(400 118)"><stop offset="0" stop-color="#2a2a2a"/><stop offset=".62" stop-color="#363636"/><stop offset="1" stop-color="#fff"/></radialGradient>
+<mask id="fade" maskUnits="userSpaceOnUse" x="0" y="0" width="{w}" height="{h}"><rect width="{w}" height="{h}" fill="url(#quiet)"/></mask>
+<clipPath id="inside"><rect x="27" y="27" width="{w - 54}" height="{h - 54}"/></clipPath>
+</defs>
+<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="15.5" fill="{c['card']}" stroke="{c['edge']}"/>
+<g clip-path="url(#inside)"><g mask="url(#fade)" fill="none"><g class="moving">{ribbon(c, w, h, True)}</g><g class="still">{ribbon(c, w, h, False)}</g></g></g>
+{border(c, w, h, 20, 1.6, .85)}{border(c, w, h, 27, .8, .5)}
+{centred("Slmaan Albeady", w / 2, 180, 88, "url(#name)")}
+{centred("SOFTWARE ENGINEER", w / 2, 232, 19, c['muted'], 5)}
 </svg>
 """
 
