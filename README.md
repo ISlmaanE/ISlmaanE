@@ -1,6 +1,6 @@
 <p>
-  <a href="https://github.com/ISlmaanE#gh-light-mode-only"><img src="assets/banner-light.svg" alt="Slmaan Albeady, software engineer. A turning globe of the tools I use." width="100%"></a>
-  <a href="https://github.com/ISlmaanE#gh-dark-mode-only"><img src="assets/banner-dark.svg" alt="Slmaan Albeady, software engineer. A turning globe of the tools I use." width="100%"></a>
+  <a href="https://github.com/ISlmaanE#gh-light-mode-only"><img src="assets/banner-light.svg" alt="Slmaan Albeady, software engineer. A turning rosette of layered eight-pointed stars." width="100%"></a>
+  <a href="https://github.com/ISlmaanE#gh-dark-mode-only"><img src="assets/banner-dark.svg" alt="Slmaan Albeady, software engineer. A turning rosette of layered eight-pointed stars." width="100%"></a>
 </p>
 
 ### About me
@@ -8,6 +8,11 @@
 I'm a software engineer in Amman, Jordan. I build web and mobile products from the database to the interface, and I look after them once people are using them.
 
 My degree is in Intelligent Systems Engineering, so I also enjoy computer vision, applied AI and a bit of hardware.
+
+<p>
+  <a href="https://github.com/ISlmaanE#gh-light-mode-only"><img src="assets/tools-light.svg" alt="Python, Django, PostgreSQL, Svelte, Kotlin, Swift" width="342"></a>
+  <a href="https://github.com/ISlmaanE#gh-dark-mode-only"><img src="assets/tools-dark.svg" alt="Python, Django, PostgreSQL, Svelte, Kotlin, Swift" width="342"></a>
+</p>
 
 <p>
   <a href="https://nuqayah.com#gh-light-mode-only"><img src="assets/work-light.svg" alt="Nuqayah, Software Engineer, 2024 to present" width="416"></a>
