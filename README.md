@@ -20,6 +20,7 @@ I studied Intelligent Systems Engineering at Tafila Technical University, so I a
 | **Testing** | pytest · Playwright |
 | **AI and hardware** | YOLOv8 · Segment Anything · OCR · C++ · Arduino |
 
-### Say hello
+### Reach me on
 
-[LinkedIn](https://www.linkedin.com/in/islmaane)
+- **Phone:** +962 788 503 475
+- **LinkedIn:** [in/islmaane](https://www.linkedin.com/in/islmaane)
